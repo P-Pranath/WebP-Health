@@ -1,16 +1,27 @@
+# Local credentials and settings
 .dev.vars*
-!.dev.vars.example
 .env*
+*.pem
+*.key
+
+# Personal spreadsheets, exports and backups
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.ods
+*.csv
+*.tsv
+*.json
+!/package.json
+!/package-lock.json
+*.zip
+*.bak
+*.sqlite*
+*.db
+backups/
+
+# Local build and development files
 node_modules/
 .wrangler/
 *.log
-
-*.xlsx
-*.csv
-*.json
-!package.json
-!package-lock.json
-*.zip
-*.pem
-*.key
-*.bak
