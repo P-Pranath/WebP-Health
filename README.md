@@ -27,3 +27,7 @@ Checkmarks reset on Monday. Your item selections carry over.
 Meal checkmarks, attendance and weight stay in the current browser. Use **Progress ? Export backup** before switching browsers or clearing data. **Restore backup** replaces records for matching dates. Grocery selections and checkmarks are separate from the backup.
 
 Keep exported files private. Signing out leaves local records on the device.
+
+## Personal content
+
+The shared files in site/ contain examples. The app can use a separate local personal/ folder with plan.js, items.js and wrangler.jsonc. When that folder exists, the app uses all three local files. Git ignores personal/, generated runtime files and local passwords. Keep private edits out of the shared examples and never force-add ignored files.

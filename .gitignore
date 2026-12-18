@@ -25,3 +25,9 @@ backups/
 node_modules/
 .wrangler/
 *.log
+
+# Personal data, private history and generated deployment
+/personal/
+/.runtime/
+*.bundle
+/wrangler.local.jsonc

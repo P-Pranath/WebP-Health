@@ -17,22 +17,20 @@ function changeDay(s){
  btn.onclick=()=>changeDay(date);week.append(btn)
  })
  let done=r.done||[]
- const dishes=[0,1,2]
  recipes.replaceChildren()
- dishes.forEach((id,i)=>{
-  const [title,steps]=guide[index][id]
+ guide[index].forEach(([title,steps],i)=>{
   let card=document.createElement('details')
   card.open=i===0
   card.innerHTML='<summary><div><small>'+['Breakfast','Lunch','Dinner'][i]+'</small>'+title.split(' (')[0]+'</div></summary><article>'+steps+'</article>'
   recipes.append(card)
  })
- daily.innerHTML=`<div><small>DAILY PLAN &nbsp; / &nbsp; ${new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</small><h1>${day[0]}</h1><div class="numbers"><div>Sample meal plan</div></div></div>
+ daily.innerHTML=`<div><small>DAILY PLAN &nbsp; / &nbsp; ${new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</small><h1>${day[0]}</h1><div class="numbers">${Number.isFinite(day[7])?'<div><b>'+day[7]+'</b> kcal</div><div><b>'+day[8]+' g</b> protein</div>':'<div>Sample meal plan</div>'}</div></div>
  <div class="orbit"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="72" stroke="#ffffff38"/><circle cx="90" cy="90" r="72" pathLength="100" stroke="#ffcf80" stroke-dasharray="${done.length*20} 100" transform="rotate(-90 90 90)"/></svg><div class="spinner" aria-hidden="true"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="85" stroke="#ffffff99" stroke-dasharray="1 6" style="stroke-width:2"/><circle cx="90" cy="5" r="6" fill="white"/></svg></div><b>${done.length} / 5</b>meals</div>`
  meals.replaceChildren()
  ;[2,0,1,3,4].forEach(i=>{
  const title=['Breakfast','Lunch','Pre-workout','Evening snack','Dinner'][i]
  let [dish,...parts]=day[i+2].split('\n'),l=document.createElement('label')
- if(dish.startsWith('•')){parts.unshift(dish);dish=i===2?'Pre-workout snack':'Snack'}
+ if(dish.startsWith('•')){parts.unshift(dish);dish=i===2?'Pre-workout shake':'Snack'}
  l.innerHTML='<input type=checkbox><small>'+title+'</small><b>'+dish.replace(/:$/,'')+'</b>'+parts.map(x=>'<div>'+x.replace(/^• /,'')+'</div>').join('')
  let box=l.firstChild;box.checked=done.includes(i)
  if(i===2)l.insertAdjacentHTML('beforeend','<small class="hint">Checking this logs a gym visit.</small>')
@@ -118,3 +116,4 @@ restore.onchange=async()=>{
 changeDay(selected);render()
 setInterval(()=>{let t=iso(new Date());if(t!==nowDay){if(selected===nowDay)changeDay(t);nowDay=t;render()}},30000)
 
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update().catch(()=>{})))

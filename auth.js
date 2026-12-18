@@ -12,7 +12,7 @@ async function mac(secret,value){
 function equal(a,b){let diff=a.length^b.length;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];return diff===0}
 async function route(req,env){
  const u=new URL(req.url),path=u.pathname,secret=env.SITE_PASSWORD
- if(['/manifest.webmanifest','/webp-health-48.png','/webp-health-180.png','/webp-health-192.png','/webp-health-512.png'].includes(path))return env.ASSETS.fetch(req)
+ if(['/sw.js','/manifest.webmanifest','/webp-health-48.png','/webp-health-180.png','/webp-health-192.png','/webp-health-512.png'].includes(path))return env.ASSETS.fetch(req)
  if(!secret||secret.length<20)return html('Private site locked. Configure SITE_PASSWORD.',503)
  const local=['127.0.0.1','localhost'].includes(u.hostname)&&u.protocol==='http:'
  const name=local?'bwlocal':'__Host-bw'

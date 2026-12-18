@@ -12,5 +12,5 @@ const menus=[[0,3,5],[1,4,6],[2,5,3],[0,6,4],[1,3,5],[2,4,6],[0,5,3]]
 const guide=menus.map(menu=>menu.map(i=>sampleRecipes[i]))
 const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((day,i)=>{
  const [breakfast,lunch,dinner]=guide[i].map(r=>r[0])
- return [day,'Sample',breakfast,lunch,'Apple','Peanuts',dinner,'?','?']
+ return [day,'Sample',breakfast,lunch,'Apple','Peanuts',dinner,null,null]
 })

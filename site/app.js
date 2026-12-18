@@ -10,18 +10,12 @@ function offerUndo(name,box){
  }
  undoTimeout=setTimeout(()=>notice.hidden=true,5000)
 }
-const aisles=[
- ['Chilled foods',[1,2,3]],
- ['Pantry',[4,5,6,7,8]],
- ['Bakery & grains',[12,10,11]],
- ['Protein & snacks',[0,9]]
-]
-const excluded=new Set(JSON.parse(localStorage.webpShopping||'{}').off||[])
+const excluded=new Set(JSON.parse(localStorage.basketwise||'{}').off||[])
 let pendingOnly=false
 function render(){
  notice.hidden=true
  const monday=shift(nowDay,-weekday(nowDay))
- const key='weekly-'+monday
+ const key='dmart-'+monday
  const cart=new Set(JSON.parse(localStorage[key]||'[]'))
  const date=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})
  shopDates.textContent=date(monday)+' – '+date(shift(monday,6))
@@ -79,7 +73,7 @@ editList.onclick=()=>{
   label.firstChild.checked=!excluded.has(id)
   label.firstChild.onchange=e=>{
    excluded[e.target.checked?'delete':'add'](id)
-   localStorage.webpShopping=JSON.stringify({off:[...excluded]})
+   localStorage.basketwise=JSON.stringify({off:[...excluded]})
    render()
   }
   checks.append(label)
