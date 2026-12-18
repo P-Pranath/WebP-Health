@@ -1,0 +1,7 @@
+{
+ "name":"webp-health-demo",
+ "workers_dev":true,
+ "main":"worker.js",
+ "compatibility_date":"2026-04-01",
+ "assets":{"binding":"ASSETS","directory":"./site","run_worker_first":true}
+}

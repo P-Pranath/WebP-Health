@@ -1,0 +1,23 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel=manifest href=manifest.webmanifest><link rel=apple-touch-icon href=webp-health-180.png><meta name=apple-mobile-web-app-title content="WebP Health"><meta name=theme-color content="#f4f5fb"><link rel=icon href=webp-health-48.png><title>WebP Health • Daily planner</title>
+
+<link rel=stylesheet href="/theme.css"><header><strong><img src="/webp-health-192.png" width="40" height="40" alt="">WebP Health</strong><form method=post action="/logout"><button>Sign out</button></form></header>
+
+<nav id=tabs aria-label="Main navigation"><button class=active><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v5q0 3 3 3t3-3V3M7 3v18M19 21V3q-5 2-5 9h5"/></svg>Meals</button><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18h18M5 14l5-6 4 3 6-7M15 4h5v5"/></svg>Progress</button><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18l-2 12H5zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Groceries</button></nav>
+<div id=notice hidden><span role=status id=noticeText></span><button id=undoBtn>Undo</button></div><div id=dayView><nav><input type=date id=dayPick aria-label="Selected date"><button id=todayBtn>Today</button></nav><div id=week></div>
+<div id=menuView><section id=daily></section><div><h2>Meal plan<a class="jump" href="#cook">Cooking guide &darr;</a></h2><div id=meals></div></div><aside id=cook><h2>Cooking guide</h2><div id=recipes></div><a class="jump" href="#daily">Back to meals &uarr;</a></aside></div>
+<div id=logs hidden><div id=stats></div><form class=panel id=record><h2 id=recordDate></h2>
+
+<label for=attendance>Gym attendance</label><select id=attendance><option>Unlogged</option><option>Attended</option><option>Rest day</option><option>Missed</option></select>
+<button>Save attendance</button> <span id=saved role=status></span></form><form class=panel id=weigh><h2>Monthly weight</h2><label id=monthLabel for=kg></label><input type=number id=kg inputmode=decimal required min=1 max=999 step=.01 placeholder="Weight in kg"><button id=weightBtn>Save weight</button> <span id=weightMsg role=status></span></form>
+<div><h2>Gym history</h2><div id=historyList></div></div><div><h2>Monthly history</h2><div id=weightList></div></div>
+<footer>Records stay in this browser. Export before moving devices or clearing data.<br><button id=backup>Export backup</button><label>Restore backup (merges by date)<input type=file id=restore accept=".json"></label></footer></div></div>
+<div id=shopping hidden>
+<section class=shoppingHero><div><small id=shopDates></small><h1>Weekly groceries</h1>
+<div id=progressText role=status></div></div>
+<svg class=bag viewBox="0 0 120 120" aria-hidden="true"><path d="M23 38 H97 L106 109 H14 Z" fill="#ffffff20" stroke="white" stroke-width="4"/><path d="M40 46 V30 a20 20 0 0 1 40 0 V46" stroke="white" stroke-width="5"/><path d="M43 73 l12 12 24-26" stroke="#ffcf80"/></svg>
+<div id=segments aria-hidden=true></div></section>
+<nav id=shopControls><div><button id=allItems aria-pressed=true>All</button><button id=remaining aria-pressed=false>To buy</button></div><button id=editList>Edit list</button></nav>
+<main id=list></main><small class=shopNote>Weekly quantities from your meal plan. Checkmarks reset every Monday.</small></div>
+<dialog id=edit><form method=dialog><h2>Weekly groceries</h2><small>Choose what to include each week.</small><div id=checks></div><button>Done</button></form></dialog>
+<script src=items.js></script><script src=app.js></script><footer><small id=offlineStatus>Private session · Records saved on this device · Online access required</small></footer><script src=plan.js></script><script src=daily.js></script></html>
+

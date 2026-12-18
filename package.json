@@ -1,0 +1,13 @@
+{
+  "name": "webp-health",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy --secrets-file .dev.vars",
+    "test": "node --test worker.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}

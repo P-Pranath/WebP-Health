@@ -1,0 +1,16 @@
+.dev.vars*
+!.dev.vars.example
+.env*
+node_modules/
+.wrangler/
+*.log
+
+*.xlsx
+*.csv
+*.json
+!package.json
+!package-lock.json
+*.zip
+*.pem
+*.key
+*.bak
