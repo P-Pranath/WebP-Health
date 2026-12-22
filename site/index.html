@@ -8,8 +8,10 @@
 <div id=logs hidden><div id=stats></div><form class=panel id=record><h2 id=recordDate></h2>
 
 <label for=attendance>Gym attendance</label><select id=attendance><option>Unlogged</option><option>Attended</option><option>Rest day</option><option>Missed</option></select>
-<button>Save attendance</button> <span id=saved role=status></span></form><form class=panel id=weigh><h2>Monthly weight</h2><label id=monthLabel for=kg></label><input type=number id=kg inputmode=decimal required min=1 max=999 step=.01 placeholder="Weight in kg"><button id=weightBtn>Save weight</button> <span id=weightMsg role=status></span></form>
-<div><h2>Gym history</h2><div id=historyList></div></div><div><h2>Monthly history</h2><div id=weightList></div></div>
+<label for=workout>Workout (optional)</label>
+<input id=workout type=text maxlength=200 placeholder="e.g. Squats, lunges and a 20 min walk">
+<button>Save entry</button> <span id=saved role=status></span></form><form class=panel id=weigh><h2>Monthly weight</h2><label id=monthLabel for=kg></label><input type=number id=kg inputmode=decimal required min=1 max=999 step=.01 placeholder="Weight in kg"><button id=weightBtn>Save weight</button> <span id=weightMsg role=status></span></form>
+<div><h2>Gym and workout history</h2><div id=historyList></div></div><div><h2>Monthly history</h2><div id=weightList></div></div>
 <footer>Records stay in this browser. Export before moving devices or clearing data.<br><button id=backup>Export backup</button><label>Restore backup (merges by date)<input type=file id=restore accept=".json"></label></footer></div></div>
 <div id=shopping hidden>
 <section class=shoppingHero><div><small id=shopDates></small><h1>Weekly groceries</h1>

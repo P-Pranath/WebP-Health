@@ -14,6 +14,8 @@ The included menus, recipes and grocery quantities are examples.
 
 Checking pre-workout marks the day as attended at the gym. You can change attendance manually under **Progress**. The weekly chart shows which days you went.
 
+In **Progress**, select a date, enter your workout and choose **Save entry**. You can log a workout without changing gym attendance. Select a history entry to edit it. Clear the workout and save to remove it.
+
 Record your weight once per calendar month. Saving another weight for that month updates the existing entry.
 
 ## Groceries
@@ -24,7 +26,7 @@ Checkmarks reset on Monday. Your item selections carry over.
 
 ## Your data
 
-Meal checkmarks, attendance and weight stay in the current browser. Use **Progress ? Export backup** before switching browsers or clearing data. **Restore backup** replaces records for matching dates. Grocery selections and checkmarks are separate from the backup.
+Meal checkmarks, attendance, workouts and weight stay in the current browser. Use **Progress > Export backup** before switching browsers or clearing data. **Restore backup** replaces records for matching dates. Grocery selections and checkmarks are separate from the backup.
 
 Keep exported files private. Signing out leaves local records on the device.
 

@@ -46,9 +46,10 @@ function changeDay(s){
  }
  meals.append(l)
  })
+ workout.value=r.workout||''
  attendance.value=r.gym||'Unlogged';saved.textContent=''
  recordDate.textContent=day[0]+' · '+s
- let dates=Object.keys(db).filter(k=>db[k].gym&&db[k].gym!=='Unlogged').sort().reverse()
+ let dates=Object.keys(db).filter(k=>db[k].workout||(db[k].gym&&db[k].gym!=='Unlogged')).sort().reverse()
  const month=s.slice(0,7)
  const monthly=new Map()
  for(const date of Object.keys(db).sort())if(db[date].kg)monthly.set(date.slice(0,7),date)
@@ -77,12 +78,27 @@ function changeDay(s){
   return `<div class="${gym==='Attended'?'hit':''}" title="${name} / ${gym}"><i></i>${name[0]}</div>`
  }).join('')
  stats.innerHTML=`<section class="fitness"><div><small>Week of ${new Date(start+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small><h1>${visits} gym visit${visits===1?'':'s'}</h1></div><div class="bars">${bars}</div></section>`
- historyList.replaceChildren();if(!dates.length)historyList.textContent='No gym entries yet.'
+ historyList.replaceChildren();if(!dates.length)historyList.textContent='No gym or workout entries yet.'
  for(let date of dates){
- let b=document.createElement('button');b.className='panel';b.textContent=date+' · '+db[date].gym;b.onclick=()=>changeDay(date);historyList.append(b)
+ const {gym,workout:description}=db[date]
+ const b=document.createElement('button')
+ b.className='panel'
+ b.textContent=[date,gym!=='Unlogged'&&gym,description].filter(Boolean).join(' · ')
+ b.onclick=()=>{changeDay(date);record.scrollIntoView({block:'center'})}
+ historyList.append(b)
  }
 }
-record.onsubmit=e=>{e.preventDefault();delete entry().beforeGym;entry().gym=attendance.value;persist();changeDay(selected);saved.textContent='Saved ✓'}
+record.onsubmit=e=>{
+ e.preventDefault()
+ const log=entry()
+ if(attendance.value!==(log.gym||'Unlogged')){
+  delete log.beforeGym
+  log.gym=attendance.value
+ }
+ if(workout.value.trim())log.workout=workout.value.trim()
+ else delete log.workout
+ persist();changeDay(selected);saved.textContent='Saved ✓'
+}
 dayPick.onchange=()=>changeDay(dayPick.value||nowDay)
 todayBtn.onclick=()=>changeDay(iso(new Date()))
 const scrollPositions=[0,0,0]
@@ -107,6 +123,7 @@ restore.onchange=async()=>{
  try{
  let records=JSON.parse(await restore.files[0].text()).records
  for(let [date,r] of Object.entries(records)){
+ if(r?.workout!==undefined&&(typeof r.workout!=='string'||r.workout.length>workout.maxLength))throw Error()
  if(!/^\d{4}-\d\d-\d\d$/.test(date)||shift(date,0)!==date||!r||typeof r!=='object'||Array.isArray(r)||r.kg!=null&&!(Number.isFinite(r.kg)&&r.kg>0&&r.kg<=999)||!['Attended','Rest day','Missed','Unlogged',undefined].includes(r.gym)||!(r.done??[]).every(i=>Number.isInteger(i)&&i>=0&&i<5))throw Error()
  }
  if(confirm('Replace matching dates with backup entries?')){Object.assign(db,records);persist();changeDay(selected)}

@@ -59,6 +59,7 @@ article{padding:0 20px 20px;line-height:1.7;color:#303552}
 label{display:block;margin:14px 0}
 label input:not([type=checkbox]),select,#kg{display:block;width:100%;margin:7px 0 15px}
 .panel h2{margin-top:0}#logs{row-gap:18px}
+#historyList button{overflow-wrap:anywhere}
 #historyList button,#weightList button{width:100%;padding:16px;text-align:left}
 #shopping{margin-top:18px}
 #shopping section button{color:var(--ink)}
