@@ -53,14 +53,42 @@ input[type=checkbox]{accent-color:var(--blue);width:22px;height:22px;min-height:
 summary{padding:18px 20px;font-size:17px;font-weight:650;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';margin-left:auto;color:var(--blue);font-size:23px}
-details[open] summary:after{content:'−'}
+details[open]>summary:after{content:'−'}
 article{padding:0 20px 20px;line-height:1.7;color:#303552}
 #recipes details[open]{border-color:#bdb5ff}
 label{display:block;margin:14px 0}
 label input:not([type=checkbox]),select,#kg{display:block;width:100%;margin:7px 0 15px}
 .panel h2{margin-top:0}#logs{row-gap:18px}
-#historyList button{overflow-wrap:anywhere}
 #historyList button,#weightList button{width:100%;padding:16px;text-align:left}
+.historyYear,.historyMonth{background:#eeedff;border-color:#d5d1fa}
+.historyMonth{background:#fafaff;border-color:var(--line)}
+:is(.historyYear,.historyMonth)>summary{padding:14px 16px;color:var(--blue)}
+:is(.historyYear,.historyMonth)>summary:before{content:'';width:6px;height:34px;border-radius:8px;background:#a599ff}
+.historyYear>summary:before{background:var(--blue)}
+.historyYear>.historyMonth,.historyMonth>.historyWeek{margin:0 8px 8px;border-radius:14px}
+.historyYear>.historyMonth>summary{font-size:16px}
+.historyWeek{background:white;border:1px solid var(--line);border-radius:20px;margin-bottom:12px}
+.historyWeek[open]{border-color:#bdb5ff}
+.historyWeek :is(h3,summary){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;padding:15px 16px;font-size:15px;line-height:1.4}
+.historyWeek h3{color:var(--blue)}
+.historyWeek summary:after{content:'';width:8px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 6px}
+.historyWeek[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.weekCounts{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}
+.weekStrip{display:flex;gap:3px;margin-left:auto}
+.weekStrip span{display:grid;place-items:center;width:18px;height:22px;border-radius:6px;background:#f2f3f9;color:var(--muted);font-size:11px;font-weight:700}
+.weekStrip .visited{background:var(--blue);color:white}
+.weekStrip .logged{background:#e4e0ff;color:#382ab5}
+.weekStrip .outside{visibility:hidden}
+#historyList .historyWeek button{display:grid;grid-template-columns:95px 1fr;gap:8px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:13px 16px;font-size:14px;transform:none}
+#historyList .historyWeek button:last-child{border-radius:0 0 20px 20px}
+#historyList .historyWeek button:is(:hover,[aria-current]){background:#f3f1ff}
+.entryDate{color:var(--blue)}
+.entryText{overflow-wrap:anywhere;font-weight:500}
+@media(max-width:480px),(min-width:781px) and (max-width:1000px){
+ .weekStrip{order:1;flex-basis:100%}
+ .weekStrip span{flex:1}
+ .historyWeek summary:after{margin-left:auto}
+}
 #shopping{margin-top:18px}
 #shopping section button{color:var(--ink)}
 #list summary{font-size:16px;padding:16px;gap:9px}

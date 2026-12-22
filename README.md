@@ -16,6 +16,8 @@ Checking pre-workout marks the day as attended at the gym. You can change attend
 
 In **Progress**, select a date, enter your workout and choose **Save entry**. You can log a workout without changing gym attendance. Select a history entry to edit it. Clear the workout and save to remove it.
 
+Gym and workout history keeps this week's entries visible. Past weeks, months and years collapse into summaries, even if you skipped some days. Tap a summary to review or edit individual days. Weeks run Monday to Sunday and split at month boundaries so each visit counts once in its calendar month. The summaries leave your saved records and backups unchanged.
+
 Record your weight once per calendar month. Saving another weight for that month updates the existing entry.
 
 ## Groceries

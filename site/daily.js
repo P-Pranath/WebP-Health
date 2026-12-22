@@ -49,7 +49,6 @@ function changeDay(s){
  workout.value=r.workout||''
  attendance.value=r.gym||'Unlogged';saved.textContent=''
  recordDate.textContent=day[0]+' · '+s
- let dates=Object.keys(db).filter(k=>db[k].workout||(db[k].gym&&db[k].gym!=='Unlogged')).sort().reverse()
  const month=s.slice(0,7)
  const monthly=new Map()
  for(const date of Object.keys(db).sort())if(db[date].kg)monthly.set(date.slice(0,7),date)
@@ -78,14 +77,98 @@ function changeDay(s){
   return `<div class="${gym==='Attended'?'hit':''}" title="${name} / ${gym}"><i></i>${name[0]}</div>`
  }).join('')
  stats.innerHTML=`<section class="fitness"><div><small>Week of ${new Date(start+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small><h1>${visits} gym visit${visits===1?'':'s'}</h1></div><div class="bars">${bars}</div></section>`
- historyList.replaceChildren();if(!dates.length)historyList.textContent='No gym or workout entries yet.'
- for(let date of dates){
- const {gym,workout:description}=db[date]
- const b=document.createElement('button')
- b.className='panel'
- b.textContent=[date,gym!=='Unlogged'&&gym,description].filter(Boolean).join(' · ')
- b.onclick=()=>{changeDay(date);record.scrollIntoView({block:'center'})}
- historyList.append(b)
+ renderHistory()
+}
+
+function groupDates(dates,key){
+ const groups=new Map()
+ for(const date of dates){
+  const id=key(date)
+  if(!groups.has(id))groups.set(id,[])
+  groups.get(id).push(date)
+ }
+ return groups
+}
+function historyCounts(dates){
+ const visits=dates.filter(d=>db[d].gym==='Attended').length
+ const workouts=dates.filter(d=>db[d].workout).length
+ return visits+' visit'+(visits===1?'':'s')+' · '+workouts+' workout'+(workouts===1?'':'s')
+}
+function renderHistory(){
+ const expanded=new Set([...historyList.querySelectorAll('details[open]')].map(el=>el.dataset.start))
+ const dates=Object.keys(db).filter(d=>db[d].workout||(db[d].gym&&db[d].gym!=='Unlogged')).sort().reverse()
+ historyList.replaceChildren()
+ if(!dates.length)historyList.textContent='No gym or workout entries yet.'
+ renderPeriods(historyList,dates,4,expanded)
+}
+function renderPeriods(parent,dates,length,expanded){
+ for(const [id,entries] of groupDates(dates,d=>d.slice(0,length))){
+  const year=length===4
+  const fill=target=>year?renderPeriods(target,entries,7,expanded):renderWeeks(target,entries,id,expanded)
+  if(id>=nowDay.slice(0,length)){
+   fill(parent)
+   continue
+  }
+  const period=document.createElement('details')
+  period.className=year?'historyYear':'historyMonth'
+  period.dataset.start=id
+  const heading=document.createElement('summary')
+  heading.innerHTML='<span><b></b><span class="weekCounts"></span></span>'
+  heading.querySelector('b').textContent=year?id:new Date(id+'-01T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})
+  heading.querySelector('.weekCounts').textContent=historyCounts(entries)
+  period.append(heading)
+  // Build older months and weeks only when requested.
+  period.ontoggle=()=>{
+   if(period.open&&period.childElementCount===1)fill(period)
+  }
+  if(expanded.has(id)){
+   fill(period)
+   period.open=true
+  }
+  parent.append(period)
+ }
+}
+function renderWeeks(parent,entries,month,expanded){
+ const thisWeek=shift(nowDay,-weekday(nowDay))
+ const fmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'})
+ for(const [start,dates] of groupDates(entries,d=>shift(d,-weekday(d)))){
+  const past=start<thisWeek||month<nowDay.slice(0,7)
+  const group=document.createElement(past?'details':'div')
+  group.className='historyWeek'
+  const heading=document.createElement(past?'summary':'h3')
+  if(past){
+   group.dataset.start=month+'/'+start
+   group.open=expanded.has(group.dataset.start)
+  }
+  const first=start.startsWith(month)?start:month+'-01'
+  const end=shift(start,6)
+  const last=end.startsWith(month)?end:shift(end,-Number(end.slice(-2)))
+  const range=fmt.formatRange(new Date(first+'T12:00'),new Date(last+'T12:00'))
+  heading.innerHTML='<span><b></b><span class="weekCounts"></span></span><span class="weekStrip" aria-hidden="true"></span>'
+  heading.querySelector('b').textContent=!past&&start===thisWeek?'This week':range
+  heading.querySelector('.weekCounts').textContent=historyCounts(dates)
+  const strip=heading.querySelector('.weekStrip')
+  days.forEach(([name],i)=>{
+   const d=shift(start,i),dot=document.createElement('span')
+   dot.textContent=name[0]
+   if(!d.startsWith(month))dot.className='outside'
+   else if(db[d]?.gym==='Attended')dot.className='visited'
+   else if(dates.includes(d))dot.className='logged'
+   strip.append(dot)
+  })
+  group.append(heading)
+  for(const date of dates){
+   const {gym,workout}=db[date]
+   const b=document.createElement('button')
+   const label=new Date(date+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})
+   b.innerHTML='<span class="entryDate"></span><span class="entryText"></span>'
+   b.firstChild.textContent=label
+   b.lastChild.textContent=[gym!=='Unlogged'&&gym,workout].filter(Boolean).join(' · ')
+   if(date===selected)b.setAttribute('aria-current','date')
+   b.onclick=()=>{changeDay(date);record.scrollIntoView({block:'center'})}
+   group.append(b)
+  }
+  parent.append(group)
  }
 }
 record.onsubmit=e=>{
@@ -131,6 +214,16 @@ restore.onchange=async()=>{
  restore.value=''
 }
 changeDay(selected);render()
-setInterval(()=>{let t=iso(new Date());if(t!==nowDay){if(selected===nowDay)changeDay(t);nowDay=t;render()}},30000)
+function refreshDay(){
+ const today=iso(new Date())
+ if(today===nowDay)return
+ const followToday=selected===nowDay
+ nowDay=today
+ if(followToday)changeDay(today)
+ else renderHistory()
+ render()
+}
+setInterval(refreshDay,30000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()})
 
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update().catch(()=>{})))
