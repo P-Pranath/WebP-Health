@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --config wrangler.local.jsonc --port 8787",
-    "deploy": "wrangler deploy --config wrangler.local.jsonc --secrets-file .dev.vars",
+    "deploy": "wrangler deploy --config wrangler.local.jsonc --keep-vars",
     "test": "node --test worker.test.js",
     "predev": "node prepare.mjs",
     "predeploy": "node prepare.mjs"

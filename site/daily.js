@@ -2,7 +2,7 @@ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.ge
 const shift=(s,n)=>{let d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)}
 const weekday=s=>(new Date(s+'T12:00').getDay()+6)%7
 let db=JSON.parse(localStorage.dailyRecords||'{}'),nowDay=iso(new Date()),selected=nowDay
-function persist(){localStorage.dailyRecords=JSON.stringify(db)}
+function persist(){localStorage.dailyRecords=JSON.stringify(db);retryAfter=0;checkBackup()}
 function entry(){return db[selected]??={}}
 function changeDay(s){
  selected=dayPick.value=s
@@ -214,7 +214,55 @@ restore.onchange=async()=>{
  restore.value=''
 }
 changeDay(selected);render()
+let checking=false,backedUpMonth='',retryAfter=0
+async function checkBackup(){
+ const month=new Date(Date.now()+330*60000).toISOString().slice(0,7)
+ if(document.hidden||checking||month===backedUpMonth||Date.now()<retryAfter)return
+ checking=true
+ const status=document.getElementById('cloudStatus')
+ try{
+  localStorage.healthBackupDevice ||= crypto.randomUUID()
+  const url='/api/backups?device='+encodeURIComponent(localStorage.healthBackupDevice)
+  async function request(options){
+   const response=await fetch(url,options)
+   if(!response.ok)throw new Error(String(response.status))
+   return response.json()
+  }
+  let list=await request()
+  const savedHere=()=>list.results.some(row=>row.own&&row.month===list.month)
+  if(!savedHere()&&Object.keys(db).length){
+   list=await request({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({records:db})})
+  }
+  const files=document.getElementById('cloudFiles')
+  files.replaceChildren()
+  for(const row of list.results){
+   const link=document.getElementById('backupRow').content.firstElementChild.cloneNode(true)
+   link.href='/api/backups?id='+row.id
+   const title=new Date(row.month+'-01T00:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})
+   const savedAt=new Date(row.saved.replace(' ','T')+'Z').toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+   const info=savedAt+' · '+(row.own?'This browser':'Other browser')
+   link.querySelector('b').textContent=title
+   link.querySelector('small').textContent=info
+   link.setAttribute('aria-label','Download '+title+' backup, '+info)
+   files.append(link)
+  }
+  if(!list.results.length)files.textContent='No backups yet.'
+  if(savedHere()){
+   backedUpMonth=list.month
+   status.textContent='Monthly backup saved for '+list.month+' from this browser.'
+  }else{
+   status.textContent='The first saved record will start monthly backups.'
+   retryAfter=Date.now()+300000
+  }
+ }catch(error){
+  status.textContent=error.message==='401'?'Reload and sign in to check backups.':'Monthly backup unavailable. Export a copy while we retry.'
+  retryAfter=Date.now()+300000
+ }finally{checking=false}
+}
+checkBackup()
+window.addEventListener('online',()=>{retryAfter=0;checkBackup()})
 function refreshDay(){
+ checkBackup()
  const today=iso(new Date())
  if(today===nowDay)return
  const followToday=selected===nowDay

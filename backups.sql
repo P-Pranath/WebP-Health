@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS monthly_backups (
+ id INTEGER PRIMARY KEY,
+ device TEXT NOT NULL,
+ month TEXT NOT NULL,
+ saved TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ snapshot TEXT NOT NULL,
+ UNIQUE(device, month)
+);

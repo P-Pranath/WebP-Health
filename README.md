@@ -28,7 +28,9 @@ Checkmarks reset on Monday. Your item selections carry over.
 
 ## Your data
 
-Meal checkmarks, attendance, workouts and weight stay in the current browser. Use **Progress > Export backup** before switching browsers or clearing data. **Restore backup** replaces records for matching dates. Grocery selections and checkmarks are separate from the backup.
+Meal checkmarks, attendance, workouts and weight are stored in the current browser. When the BACKUPS D1 binding is configured, each browser automatically saves its first nonempty export each month (India time) while signed in and online. All signed-in visitors can download these snapshots under **Progress > Monthly backups**. Later edits are excluded until the next month. Use **Progress > Export backup** before switching browsers or clearing data. **Restore backup** replaces records for matching dates after confirmation. Grocery selections and checkmarks are separate from the backup.
+
+For a new installation, bind a dedicated D1 database as BACKUPS in personal/wrangler.jsonc and initialize it with backups.sql. Set SITE_PASSWORD separately in Cloudflare. Deployment preserves existing secrets.
 
 Keep exported files private. Signing out leaves local records on the device.
 

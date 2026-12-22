@@ -1,3 +1,4 @@
+import {backups} from './backups.js'
 const html=(body,status=200)=>new Response(body,{status,headers:{'Content-Type':'text/html; charset=utf-8'}})
 function login(message=''){
  return html(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/webp-health-48.png"><link rel="apple-touch-icon" href="/webp-health-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="WebP Health"><title>WebP Health | Private</title>
@@ -36,6 +37,7 @@ async function route(req,env){
   try{ok=equal(await mac(secret,'session:'+expires),Uint8Array.from(atob(sig),c=>c.charCodeAt(0)))}catch{}
  }
  if(!ok)return path==='/'?login():Response.json({error:'Sign in again by reloading the page.'},{status:401})
+ if(path==='/api/backups')return backups(req,env.BACKUPS)
  return env.ASSETS.fetch(req)
 }
 export async function secure(req,env){
